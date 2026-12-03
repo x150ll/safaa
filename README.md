@@ -225,46 +225,6 @@ ffmpeg -i input.mp4 -vf scale=2160:3840 -r 30 -fps_mode cfr -c:v libx264 -preset
 
 <a id="dev"></a>
 
-## للمطوّر
-
-الأداة **ملف `index.html` واحد** (الواجهة والمحرك والخطوط مضمّنة)، بدون مكتبات ولا بناء.
-
-**التشغيل محلياً**
-
-```bash
-python -m http.server 8080
-# ثم افتح http://localhost:8080/index.html
-```
-
-**النشر على Cloudflare Pages**
-
-```bash
-npx wrangler pages deploy . --project-name safaa
-```
-
-**ضبط الدومين لمعاينة الرابط**
-
-وسوم المعاينة (Open Graph وTwitter Card) تحتاج رابطاً مطلقاً. الافتراضي `https://safaa.pages.dev`، فاستبدله بدومينك:
-
-```bash
-sed -i 's#https://safaa.pages.dev#https://YOUR-DOMAIN#g' index.html
-```
-
-**الملفات** (هيكل مسطّح)
-
-| الملف | الوظيفة |
-|---|---|
-| `index.html` | التطبيق كاملاً |
-| `manifest.webmanifest` | بيانات التثبيت كتطبيق |
-| `sw.js` | العمل بدون إنترنت |
-| `og.png` | صورة معاينة الرابط (1200×630) |
-| `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` · `favicon.svg` | الأيقونات |
-| `screenshot-*.png` | لقطات هذا الدليل |
-
-**كيف يعمل المحرك؟** يقرأ صناديق MP4 (`ftyp` و`moov` و`mdat`)، وينقل `moov` لبداية الملف مع تحديث جداول الإزاحة (`stco`/`co64`)، ويحذف `udta` و`meta` و`free` و`wide`، ويترك `mdat` كما هو بايت ببايت. بعدها يعيد تحليل الناتج ويقارن عدد العينات وحجم بيانات كل مسار.
-
-**ما اختُبر:** فيديوهات 1080×1920 بـ 60 إطاراً، وHEVC بصيغة MOV، و4K، وملف بعلامة تدوير. في كل الحالات تطابقت بيانات الصورة والصوت مع الأصل (مقارنة md5 عبر ffmpeg)، وجرى اختبار العمل بدون إنترنت. **لم يُختبر** الرفع الفعلي على تيك توك.
-
 ---
 
 <p align="center">
